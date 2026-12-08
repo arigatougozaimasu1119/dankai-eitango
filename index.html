@@ -276,7 +276,7 @@ td.st{width:20px;text-align:center}
     <div class="meter" style="margin-top:8px">
       <div id="mKtBox"><div class="note">共通テスト（2021〜2026年平均）</div><b class="num" id="mKt">–</b><b style="font-size:1rem">%</b><div class="tk"><i id="mKtI" style="background:var(--lav)"></i><em id="mKtE"></em></div></div>
       <div id="mCtBox"><div class="note">センター試験（1990〜2020年平均）</div><b class="num" id="mCt">–</b><b style="font-size:1rem">%</b><div class="tk"><i id="mCtI" style="background:var(--pink)"></i><em id="mCtE"></em></div></div>
-      <div id="mHsBox" hidden style="grid-column:1/-1"><div class="note">高校入試に向けた語・熟語のうち、覚えた割合</div><b class="num" id="mHs">–</b><b style="font-size:1rem">%</b><span class="note">　あと <b id="mHsR" style="font-size:1.15rem">–</b>%（<span id="mHsRn">–</span>）</span><div class="tk"><i id="mHsI" style="background:var(--mint)"></i></div></div>
+      <div id="mHsBox" hidden style="grid-column:1/-1"><div class="note">高校入試に向けた語のうち、覚えた割合</div><b class="num" id="mHs">–</b><b style="font-size:1rem">%</b><span class="note">　あと <b id="mHsR" style="font-size:1.15rem">–</b>%（<span id="mHsRn">–</span>）</span><div class="tk"><i id="mHsI" style="background:var(--mint)"></i></div></div>
       <div id="mEkBox" hidden><div class="note" id="mEkL">英検の過去問</div><b class="num" id="mEk">–</b><b style="font-size:1rem">%</b><div class="tk"><i id="mEkI" style="background:var(--sun)"></i><em id="mEkE"></em></div></div>
       <div hidden><b id="mWt"></b><i id="mWtI"></i><em id="mWtE"></em></div>
       <div><div class="note">覚えた語</div><b class="num" id="mN">–</b><span class="note"> 語</span><div class="note" id="mNs"></div></div>
@@ -421,6 +421,7 @@ const COLORS={w1:'var(--mute)',wj:'#8a9bb5',w2:'var(--pink)',w3:'var(--lav)',w4:
 const EKG=()=>{const v=HB&&HB.set&&HB.set.ek;return typeof v==='number'&&v>=0&&v<6?v:-1};
 const HSON=()=>!!(HB&&HB.set&&HB.set.hs)&&EKG()<0;
 const WTON=()=>false;
+const SHOW_IDIOMS=false,JK=()=>SHOW_IDIOMS?'語・熟語':'語';
 const EKN=['5級','4級','3級','準2級','2級','準1級','1級'];
 const EKLV={w1:'≈英検5〜3級',wj:'≈3級〜準2級',w2:'≈準2級',w3:'≈2級',w4:'≈2級〜準1級'};
 const EKMAX=['w1','w1','w1','w2','w3','w6','w7'],EKIMAX=['i1','i1','i1','i2','i3','i4','i4'];
@@ -448,6 +449,7 @@ function build(){
    {id:'i2',lv:'②',name:'最重要熟語',items:D.idioms['2'].map((a,i)=>mki(2,a,i))},
    {id:'i3',lv:'③',name:'重要熟語',items:D.idioms['3'].map((a,i)=>mki(3,a,i))},
    {id:'i4',lv:'④',name:'難関大の熟語',items:D.idioms['4'].map((a,i)=>mki(4,a,i))}];
+  if(!SHOW_IDIOMS)G=G.filter(g=>g.id[0]!=='i');
   if(!WTON())G=G.filter(g=>!['p','bk','c'].includes(g.id));
   for(const g of G)g.ekl=EKLV[g.id]||'';
   if(HSON()){G=G.filter(g=>['w1','wj','i1','my'].includes(g.id));if(G[0])G[0].sec='高校入試に向けた単語（中学で習う語）'}
@@ -549,15 +551,15 @@ function readMeter(){
   const md=HSON()?'hs':EKG()>=0?'ek':'uni';
   $('mKtBox').hidden=$('mCtBox').hidden=md!=='uni';$('mHsBox').hidden=md!=='hs';
   if(md==='hs'){let t=0,m=0;for(const g of G){if(g.id==='my')continue;for(const x of g.items){t++;if(isM(x))m++}}
-    const pc=t?Math.floor(m/t*1000)/10:0;$('mHs').textContent=pc.toFixed(1);$('mHsR').textContent=(100-pc).toFixed(1);$('mHsRn').textContent=m>=t?'ぜんぶ覚えました！':`あと ${(t-m).toLocaleString()} 語・熟語`;$('mHsI').style.width=pc+'%';
+    const pc=t?Math.floor(m/t*1000)/10:0;$('mHs').textContent=pc.toFixed(1);$('mHsR').textContent=(100-pc).toFixed(1);$('mHsRn').textContent=m>=t?'ぜんぶ覚えました！':`あと ${(t-m).toLocaleString()} ${JK()}`;$('mHsI').style.width=pc+'%';
     $('mTitle').textContent='高校入試の単語、どこまで覚えた？';
-    $('mNote').textContent=`公立高校の入試問題は都道府県ごとにちがうので、「本文の何%が読めるか」は1つの数字で出せません。そのかわりに、どの県でも土台になる「中学で習う語と熟語」（全部で ${t.toLocaleString()}）のうち、いま何%覚えたか・あと何%残っているかを出しています。100%になれば、どの県の入試でも単語の土台はできあがりです。`}
+    $('mNote').textContent=`公立高校の入試問題は都道府県ごとにちがうので、「本文の何%が読めるか」は1つの数字で出せません。そのかわりに、どの県でも土台になる「中学で習う語」（全部で ${t.toLocaleString()}）のうち、いま何%覚えたか・あと何%残っているかを出しています。100%になれば、どの県の入試でも単語の土台はできあがりです。`}
   else if(md==='ek'){$('mTitle').textContent=`いまのあなたで読める割合（英検${EKN[EKG()]}）`;
     $('mNote').textContent=`「覚えた」語だけで、英検${EKN[EKG()]}の過去問の本文の何%がわかるか。線は、この級までの語を全部覚えたときの目安です。`}
   setM('mKt',ks,D.coverage['3']);
   if(EKG()>=0){let es=0;for(const g of G){if(g.id[0]!=='w')continue;for(const x of g.items)if(isM(x))es+=x.ekp}$('mEkBox').hidden=false;$('mEkL').textContent=`英検${EKN[EKG()]}の過去問（3回分）`;setM('mEk',es,98)}setM('mCt',cs,(D.coverageC||{})['3']||98);
   let tn=0;for(const g of G)for(const x of g.items)if(isM(x))tn++;
-  $('mN').textContent=tn.toLocaleString();$('mNs').textContent=`全部で ${ALL().length.toLocaleString()} 語・熟語`;
+  $('mN').textContent=tn.toLocaleString();$('mNs').textContent=`全部で ${ALL().length.toLocaleString()} ${JK()}`;
 }
 function home(){
   if(!D)return;
