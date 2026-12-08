@@ -330,6 +330,13 @@ td.st{width:20px;text-align:center}
   </details>
 
   <p class="note" id="about">読める割合：共通テストは2021〜2026年の6年分の平均、センター試験は1990〜2020年の31年分の平均です（人名や、本文を読み取ったときの切れ端は数えていません）。</p>
+  <div class="box" id="syncBox">
+    <h3>☁️ 記録の引き継ぎ（ログイン）</h3>
+    <div class="note">ログインしなくても使えます（記録はこの端末だけに残ります）。ログインすると記録がインターネット上に保存されて、スマホを変えても、別の端末でも続きからできます。パスワードはいりません。</div>
+    <div id="syncOut"><div class="myrow"><input id="syncMail" type="email" inputmode="email" autocomplete="email" placeholder="メールアドレス" aria-label="メールアドレス"><button class="btn pri" id="syncSend">ログイン用メールを送る</button></div></div>
+    <div id="syncIn" hidden><div class="row" style="margin-top:8px"><b id="syncWho"></b><button class="btn" id="syncBye">ログアウト</button></div></div>
+    <div class="note" id="syncMsg" role="status"></div>
+  </div>
   <p class="note" id="saveNote">記録はこのブラウザに保存しています。</p>
   <button id="wtOn" hidden></button>
 </section>
@@ -371,6 +378,8 @@ td.st{width:20px;text-align:center}
 </div></div>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="supabase.js"></script>
+<script src="sync.js"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
