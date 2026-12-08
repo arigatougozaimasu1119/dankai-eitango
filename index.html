@@ -418,7 +418,7 @@ async function cloud(){const c=window.claude;if(!c||!c.use)return;let db,user;tr
 /* ================= data ================= */
 let D=null,G=[],ITEMS=new Map();
 const COLORS={w1:'var(--mute)',wj:'#8a9bb5',w2:'var(--pink)',w3:'var(--lav)',w4:'#b24f8a',w6:'#c98a00',w7:'#8a5a00',wd:'#3d8f7a',i1:'var(--mute)',i2:'var(--pink)',i3:'var(--lav)',i4:'#b24f8a',my:'var(--pink)',c:'var(--mint)',cs:'var(--mint)',cm:'var(--mint)',p:'var(--sun)',bk:'var(--sun)',wx:'var(--mint)'};
-const EKG=()=>{const v=HB&&HB.set&&HB.set.ek;return typeof v==='number'&&v>=0?v:-1};
+const EKG=()=>{const v=HB&&HB.set&&HB.set.ek;return typeof v==='number'&&v>=0&&v<6?v:-1};
 const HSON=()=>!!(HB&&HB.set&&HB.set.hs)&&EKG()<0;
 const WTON=()=>false;
 const EKN=['5級','4級','3級','準2級','2級','準1級','1級'];
@@ -712,7 +712,7 @@ $('showWt').onchange=()=>{HB.set.noWt=!$('showWt').checked;HB.set.ek=-1;HB.set.h
 const setGoal=(wt,ek,hs)=>{hs=!!hs;if(WTON()===wt&&EKG()===ek&&HSON()===hs)return;HB.set.noWt=!wt;HB.set.ek=ek;HB.set.hs=hs;save();flush();toast(hs?'高校入試だけにします':ek>=0?`英検${EKN[ek]}向けにします`:wt?'JWの単語と%を出します':'大学入試だけにします');setTimeout(()=>location.reload(),500)};
 $('wtOn').onclick=()=>setGoal(true,-1);$('wtOff').onclick=()=>setGoal(false,-1);
 $('wtOn').setAttribute('aria-pressed',WTON());$('wtOff').setAttribute('aria-pressed',!WTON()&&EKG()<0&&!HSON());$('hsOn').onclick=()=>setGoal(false,-1,true);$('hsOn').setAttribute('aria-pressed',HSON());
-EKN.forEach((n,i)=>{const b=el('button',null,'英検'+n);b.setAttribute('aria-pressed',EKG()===i);b.onclick=()=>setGoal(false,i);$('ekSw').append(b)});
+EKN.slice(0,6).forEach((n,i)=>{const b=el('button',null,'英検'+n);b.setAttribute('aria-pressed',EKG()===i);b.onclick=()=>setGoal(false,i);$('ekSw').append(b)});
 $('rate').onchange=()=>{HB.set.rate=+$('rate').value;save()};$('slowx').onchange=()=>{HB.set.slowx=+$('slowx').value;save()};$('thinkS').onchange=()=>{HB.set.thinkS=+$('thinkS').value;save()};
 $('resetAll').onclick=()=>{const b=$('resetAll');if(!b.dataset.arm){b.dataset.arm=1;b.textContent='本当に消す？もう一度押す';$('resetNote').textContent='覚えた記録・シール・連続記録がぜんぶ消えます';setTimeout(()=>{delete b.dataset.arm;b.textContent='記録をぜんぶ消す';$('resetNote').textContent=''},4000);return}
   P={};HB=Object.assign({},{goal:20,days:{},done:{},fz:1,used:{},stk:{},xp:0,plan:['','',''],fzAt:'',set:HB.set});save();toast('記録を消しました');home()};
