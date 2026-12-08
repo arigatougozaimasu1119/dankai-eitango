@@ -1,5 +1,5 @@
-// 段階英単語 service worker  v=15cfcd6e70
-const C='dankai-15cfcd6e70';
+// 段階英単語 service worker  v=4556bff59a
+const C='dankai-4556bff59a';
 const CORE=['./','index.html','data.json','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png','supabase.js','sync.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
