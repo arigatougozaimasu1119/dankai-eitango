@@ -426,7 +426,7 @@ const EKN=['5級','4級','3級','準2級','2級','準1級','1級'];
 const EKLV={w1:'≈英検5〜3級',wj:'≈3級〜準2級',w2:'≈準2級',w3:'≈2級',w4:'≈2級〜準1級'};
 const EKMAX=['w1','w1','w1','w2','w3','w6','w7'],EKIMAX=['i1','i1','i1','i2','i3','i4','i4'];
 function build(){
-  const C=D.wt.chain; // ①→②→③→固有名詞→書名→クリスチャン用語（④はこの流れに入れない）
+  const C=D.wt.chain; // ①→②→③→固有名詞→書名→（④はこの流れに入れない）
   const WT=[C.w1,C.w2,C.w3,null,C.c,C.p,C.bk];
   const K=D.coverage;
   const mkw=(t,a,i)=>({kp:((D.itemK||{})[t]||[])[i]||0,cp:((D.itemC||{})[t]||[])[i]||0,k:'w'+t,en:a[0],fam:a[1],base:a[2],ja:a[3],ex:a[4],exs:a[5],df:a[6],wt:a[7],exj:a[8],ek:((D.ekTag||{})[t]||[])[i],ekp:EKG()>=0?((((D.ek||{}).item||{})[EKN[EKG()]]||{})[t]||{})[i]||0:0,no:i+1});
@@ -441,9 +441,6 @@ function build(){
    ...(D.words['6']?[{id:'w6',lv:'⑥',name:'英検準1級',items:D.words['6'].map((a,i)=>mkw(6,a,i)),kt:K['6'],ct:(D.coverageC||{})['6'],wt:null}]:[]),
    ...(D.words['7']?[{id:'w7',lv:'⑦',name:'英検1級',items:D.words['7'].map((a,i)=>mkw(7,a,i)),kt:K['7'],ct:(D.coverageC||{})['7'],wt:null}]:[]),
    ...(D.words.d?[{sec:'ほかの単語帳からの補充',id:'wd',lv:'D',name:'DUO 3.0 だけに出る語',items:D.words.d.map((a,i)=>mkw('d',a,i)),wt:null}]:[]),
-   {sec:'クリスチャン・JW（④のあとに）',id:'p',lv:'人',name:'聖書の固有名詞',items:D.extra.p.map((a,i)=>mkx('p',a,i)),wt:WT[5],ne:1},
-   {id:'bk',lv:'書',name:'聖書の書名',items:D.extra.bk.map((a,i)=>mkx('bk',a,i)),wt:WT[6]},
-   {id:'c',lv:'JW',name:'クリスチャン用語（JWの出る順・1000）',items:D.extra.c.map((a,i)=>mkx('c',a,i)),wt:WT[4],ne:1},
    ...((HB.my||[]).length?[{sec:'じぶんの単語帳',id:'my',lv:'★',name:'じぶんの単語帳',items:HB.my.map((a,i)=>({k:'my',en:a[0],ja:a[1],no:i+1}))}]:[]),
    {sec:'熟語',id:'i1',lv:'①',name:'中学の熟語',items:D.idioms['1'].map((a,i)=>mki(1,a,i))},
    {id:'i2',lv:'②',name:'最重要熟語',items:D.idioms['2'].map((a,i)=>mki(2,a,i))},
@@ -589,7 +586,7 @@ function drawLists(){
     const cv=el('div','row');cv.style.gap='4px';
     if(g.et)cv.append(el('span','cov e',`英検${EKN[EKG()]} ${(+g.et).toFixed(1)}%`));
     if(g.kt)cv.append(el('span','cov k',`共通テスト ${(+g.kt).toFixed(1)}%`));if(g.ct)cv.append(el('span','cov k',`センター ${(+g.ct).toFixed(1)}%`));
-    if(g.wt&&WTON())cv.append(el('span','cov w',`JW ${(+g.wt).toFixed(1)}%`));
+    if(g.wt&&WTON())cv.append(el('span','cov w',`X ${(+g.wt).toFixed(1)}%`));
     hd.append(cv);card.append(hd);
     if(g.id[0]==='w'&&g.items.some(x=>!isM(x))){const cb=el('button','btn chk','⚡ 自信がある人は ひとまず総チェック');
       cb.onclick=()=>{const rest=g.items.filter(x=>!isM(x));if(!rest.length){toast('ぜんぶ習得ずみ！');return}
@@ -599,11 +596,11 @@ function drawLists(){
     const pb=el('div','pb');const i1=el('i','m');i1.style.width=(m/N*100)+'%';const i2=el('i','l');i2.style.width=(l/N*100)+'%';pb.append(i1,i2);card.append(pb);
     const det=el('details');const sm=el('summary',null,'範囲をえらぶ');det.append(sm);const ch=el('div','chunks');
     for(const c of g.chunks){const cm=c.items.filter(isM).length,cl=c.items.filter(isL).length;const b=el('button','chunk'+(cm===c.items.length?' full':''));
-      const ci=g.chunks.indexOf(c),fm=v=>v>=0.1?v.toFixed(1):v.toFixed(2);const ge=EKG()>=0&&g.id[0]==='w'?c.items.reduce((a,x)=>a+x.ekp,0):undefined;const gi=WTON()?((D.wt.gain||{})[g.id]||[])[ci]:undefined,gk=((D.kgain||{})[g.id]||[])[ci],gc=((D.cgain||{})[g.id]||[])[ci];b.innerHTML=`<b>${c.from+1}–${c.from+c.items.length}</b><br>${cm}/${c.items.length}`+(gk!==undefined?`<br><span class="gk">共テ +${fm(gk)}%</span>`:'')+(gc!==undefined?`<br><span class="gc">セ +${fm(gc)}%</span>`:'')+(gi!==undefined?`<br><span class="gn">JW +${fm(gi)}%</span>`:'')+(ge!==undefined?`<br><span class="ge">英検 +${fm(ge)}%</span>`:'');const p=el('div','pb');const a=el('i','m');a.style.width=(cm/c.items.length*100)+'%';const z=el('i','l');z.style.width=(cl/c.items.length*100)+'%';p.append(a,z);b.append(p);
+      const ci=g.chunks.indexOf(c),fm=v=>v>=0.1?v.toFixed(1):v.toFixed(2);const ge=EKG()>=0&&g.id[0]==='w'?c.items.reduce((a,x)=>a+x.ekp,0):undefined;const gi=WTON()?((D.wt.gain||{})[g.id]||[])[ci]:undefined,gk=((D.kgain||{})[g.id]||[])[ci],gc=((D.cgain||{})[g.id]||[])[ci];b.innerHTML=`<b>${c.from+1}–${c.from+c.items.length}</b><br>${cm}/${c.items.length}`+(gk!==undefined?`<br><span class="gk">共テ +${fm(gk)}%</span>`:'')+(gc!==undefined?`<br><span class="gc">セ +${fm(gc)}%</span>`:'')+(gi!==undefined?`<br><span class="gn">X +${fm(gi)}%</span>`:'')+(ge!==undefined?`<br><span class="ge">英検 +${fm(ge)}%</span>`:'');const p=el('div','pb');const a=el('i','m');a.style.width=(cm/c.items.length*100)+'%';const z=el('i','l');z.style.width=(cl/c.items.length*100)+'%';p.append(a,z);b.append(p);
       b.onclick=()=>openSheet(c);ch.append(b)}
     if(EKG()>=0&&g.id[0]==='w')det.append(el('div','note',`「英検 +」＝その範囲を覚えると、英検${EKN[EKG()]}の過去問（3回分）が何%多く読めるか（前の範囲を覚えたあと）`));
     if((D.kgain||{})[g.id])det.append(el('div','note','「共テ +」「セ +」＝その範囲を覚えると、共通テスト（2021〜2026年の平均）・センター試験（1990〜2020年の平均）が何%多く読めるか（①→②→③→④→⑤の順で、前の範囲を覚えたあと）'));
-    if(WTON()&&(D.wt.gain||{})[g.id])det.append(el('div','note',g.id==='w4'?'「JW +」＝その範囲を覚えると、JWが何%多く読めるか（①〜④とクリスチャンの3つを覚えたあと）':'「JW +」＝その範囲を覚えると、JWが何%多く読めるか（①→②→③→④→固有名詞→書名→用語の順で、前の範囲を覚えたあと）'));det.append(ch);card.append(det);box.append(card);
+    if(WTON()&&(D.wt.gain||{})[g.id])det.append(el('div','note',g.id==='w4'?'「X +」＝その範囲を覚えると、Xが何%多く読めるか（①〜④との3つを覚えたあと）':'「X +」＝その範囲を覚えると、Xが何%多く読めるか（①→②→③→④→固有名詞→書名→用語の順で、前の範囲を覚えたあと）'));det.append(ch);card.append(det);box.append(card);
   }
 }
 
@@ -632,7 +629,7 @@ function mySuggest(q){q=q.trim();if(!q)return [];const out=[],seen=new Set(),add
     for(const [w,v] of dic){let sc;if(w===ql)sc=-1;else if(w.startsWith(ql))sc=0.2+(w.length-ql.length)*0.01;else{const d=lev(ql,w,mx),kd=lev(kq,sndKey(w),1);sc=Math.min(d,kd<=1?kd+0.6:99);if(sc>mx)continue}add(sc,v)}}}
   return out.sort((a,b)=>a[0]-b[0]).slice(0,8).map(a=>a[1])}
 let MYLOC=null;
-function myLoc(w){if(!MYLOC){MYLOC=new Map();const NM={1:'① 中学の基本語',j:'② 中学重要語',2:'③ 高校 最重要',3:'④ 高校 重要',4:'⑤ 難関大',6:'⑥ 英検準1級',7:'⑦ 英検1級'},XN={p:'聖書の固有名詞',bk:'聖書の書名',c:'クリスチャン用語'};
+function myLoc(w){if(!MYLOC){MYLOC=new Map();const NM={1:'① 中学の基本語',j:'② 中学重要語',2:'③ 高校 最重要',3:'④ 高校 重要',4:'⑤ 難関大',6:'⑥ 英検準1級',7:'⑦ 英検1級'},XN={p:'',bk:'',c:''};
   for(const t of ['1','j','2','3','4','6','7'])(D.words[t]||[]).forEach((a,i)=>{const k=a[0].toLowerCase();if(!MYLOC.has(k))MYLOC.set(k,`${NM[t]} No.${i+1}`)});
   for(const t of ['1','j','2','3','4','6','7'])(D.words[t]||[]).forEach((a,i)=>{for(const f of String(a[1]||'').split(',')){const k=f.trim().toLowerCase();if(k&&!MYLOC.has(k))MYLOC.set(k,`${NM[t]} No.${i+1}「${a[0]}」の関連語`)}});
   for(const t of ['p','bk','c'])(D.extra[t]||[]).forEach((a,i)=>{const k=a[0].toLowerCase();if(!MYLOC.has(k))MYLOC.set(k,`${XN[t]} No.${i+1}`)})}
@@ -711,7 +708,7 @@ $('qMini').onclick=()=>{const c=nextChunk();const pool=c?(c.items.filter(isNew).
 $('planSave').onclick=()=>{HB.plan=[$('planA').value.trim(),$('planB').value.trim(),$('who').value.trim()];HB.goal=+$('goalSel').value;save();toast('保存しました');home()};
 ['auto','sfx'].forEach(id=>$(id).onchange=()=>{HB.set[id]=$(id).checked?1:0;save()});
 $('showWt').onchange=()=>{HB.set.noWt=!$('showWt').checked;HB.set.ek=-1;HB.set.hs=false;save();setTimeout(()=>location.reload(),300)};
-const setGoal=(wt,ek,hs)=>{hs=!!hs;if(WTON()===wt&&EKG()===ek&&HSON()===hs)return;HB.set.noWt=!wt;HB.set.ek=ek;HB.set.hs=hs;save();flush();toast(hs?'高校入試だけにします':ek>=0?`英検${EKN[ek]}向けにします`:wt?'JWの単語と%を出します':'大学入試だけにします');setTimeout(()=>location.reload(),500)};
+const setGoal=(wt,ek,hs)=>{hs=!!hs;if(WTON()===wt&&EKG()===ek&&HSON()===hs)return;HB.set.noWt=!wt;HB.set.ek=ek;HB.set.hs=hs;save();flush();toast(hs?'高校入試だけにします':ek>=0?`英検${EKN[ek]}向けにします`:wt?'Xの単語と%を出します':'大学入試だけにします');setTimeout(()=>location.reload(),500)};
 $('wtOn').onclick=()=>setGoal(true,-1);$('wtOff').onclick=()=>setGoal(false,-1);
 $('wtOn').setAttribute('aria-pressed',WTON());$('wtOff').setAttribute('aria-pressed',!WTON()&&EKG()<0&&!HSON());$('hsOn').onclick=()=>setGoal(false,-1,true);$('hsOn').setAttribute('aria-pressed',HSON());
 EKN.slice(0,6).forEach((n,i)=>{const b=el('button',null,'英検'+n);b.setAttribute('aria-pressed',EKG()===i);b.onclick=()=>setGoal(false,i);$('ekSw').append(b)});
@@ -841,7 +838,7 @@ function reveal(x,card){
   const rl=relOf(x);if(rl.length){const f=el('div','fam','関連語：');rl.forEach(([w,j],i)=>{if(i)f.append('、');f.append(el('b',null,w));if(j)f.append(`（${j}）`)});b.append(f)}
   if(x.k[0]==='w'){const e=x.ek;b.append(el('div','ektag',e>=0?`英検：${EKN[e]}の過去問から出ている`:'英検：直近3回の過去問には出ていない'))}
   if(x.base){const f=el('div','fam','もとの語（中学）：');f.append(el('b',null,x.base));b.append(f)}
-  if(WTON()&&x.wt!==undefined&&x.k[0]!=='i'){b.append(el('div','wc',x.wt?`JW（10年）で ${x.wt.toLocaleString()}回`+(x.same===2?'（知っている単語の組み合わせ）':x.same?'（前の段の語と同じつづり）':''):'JW（10年）には出てこない語'))}
+  if(WTON()&&x.wt!==undefined&&x.k[0]!=='i'){b.append(el('div','wc',x.wt?`X（10年）で ${x.wt.toLocaleString()}回`+(x.same===2?'（知っている単語の組み合わせ）':x.same?'（前の段の語と同じつづり）':''):'X（10年）には出てこない語'))}
   if(x.yrs)b.append(el('div','wc',`センター試験31年のうち ${x.yrs}年で出た`));
   const ex=(x.ex||'').replace(/\s+!\s*$/,'');
   if(ex){const box=el('div','ex');const re=new RegExp('\\b('+x.en.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[a-z]*)','i');const mk=ex.match(/«(.+?)»/);const mm=mk?Object.assign([mk[1]],{index:mk.index,len:mk[0].length}):ex.match(re);
