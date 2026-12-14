@@ -246,6 +246,64 @@ td.st{width:20px;text-align:center}
 @keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
 @media (prefers-reduced-motion:reduce){.card.good,.gift.open,.bun.hop{animation:none}.bar i{transition:none}}
 @media (max-width:420px){.hero{grid-template-columns:84px minmax(0,1fr)}.bun{width:84px;height:84px}.goal{grid-template-columns:96px minmax(0,1fr)}.ring{width:96px;height:96px}}
+/* ===== 対訳リーディング ===== */
+.q8{background:linear-gradient(120deg,var(--mint2),var(--lav2));grid-column:1/-1;min-height:62px}
+.rdtop{position:sticky;top:0;z-index:3;background:var(--bg);padding:6px 0 4px;display:flex;flex-direction:column;gap:6px}
+.rdline{height:6px;border-radius:6px;background:var(--line);position:relative}
+.rdline i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,var(--mint),var(--lav));width:0}
+.rdline b{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--sun);border:2px solid var(--ink);left:0}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button{flex:1 1 auto;border:0;border-radius:12px;min-height:38px;padding:0 10px;font-weight:700;font-size:.8rem;cursor:pointer;background:var(--card);color:var(--mute);box-shadow:0 2px 6px -4px rgba(0,0,0,.3)}
+.seg button[aria-pressed=true]{background:var(--pink);color:var(--on)}
+.seg.t button[aria-pressed=true]{background:var(--lav);color:var(--on)}
+.seg.a button[aria-pressed=true]{background:var(--mint);color:var(--on)}
+.rdhead{display:flex;gap:12px;align-items:center}
+.rdhead .em{font-size:2.6rem;line-height:1}
+.rdhead h3{font-family:var(--en);font-size:1.15rem;line-height:1.25}
+.rds{display:flex;flex-direction:column;gap:4px}
+.rs{display:grid;grid-template-columns:30px minmax(0,1fr);gap:6px;padding:8px 6px;border-radius:14px;transition:background .2s}
+.rs.cur{background:var(--sun2)}
+.rs .sp{width:30px;height:30px;border-radius:50%;border:0;background:var(--pink2);color:var(--pink);cursor:pointer;display:grid;place-items:center;padding:0;margin-top:2px}
+.rs .sp svg{width:16px;height:16px}
+.rs .ja{color:#7b3fd0;font-weight:700;font-size:.9rem;line-height:1.55}
+.rs .en{font-family:Georgia,"Times New Roman",serif;font-size:1.13rem;line-height:1.6;color:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .rs .ja{color:var(--lav)}}
+:root[data-theme=dark] .rs .ja{color:var(--lav)}
+.rs.jafirst .txt{display:flex;flex-direction:column-reverse}
+.rs .cover{filter:blur(6px);cursor:pointer;user-select:none}
+.rs .cover.peek{filter:none}
+.rs .w{cursor:pointer;border-radius:4px}
+.rs .w:hover{background:var(--pink2)}
+.rs .w.kw{background:#fff36a;color:#3a2a00}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .rs .w.kw{background:#6b5a00;color:#fff6b0}}
+:root[data-theme=dark] .rs .w.kw{background:#6b5a00;color:#fff6b0}
+.rs .w.nk{text-decoration:underline 2px dotted;text-underline-offset:4px;text-decoration-color:var(--pink)}
+.rs .w.tap{outline:2px solid var(--lav);outline-offset:1px}
+.rs .sl{color:var(--pink);font-style:normal;font-weight:700;margin:0 3px;font-family:var(--en)}
+.rdpop{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(520px,calc(100vw - 20px));background:var(--card);border-radius:22px;box-shadow:0 10px 40px -10px rgba(70,30,55,.5);padding:14px 16px;z-index:6;display:none}
+.rdpop.open{display:block}
+.rdpop .wd{font-family:var(--en);font-size:1.6rem;font-weight:600;line-height:1.2}
+.rdpop .mn{font-weight:700;font-size:1.05rem;margin-top:4px}
+.rdpop .x{position:absolute;top:8px;right:10px;border:0;background:none;font-size:1.3rem;cursor:pointer;color:var(--mute);min-width:44px;min-height:44px}
+.rdpop .row{margin-top:10px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.bk{border:2px solid var(--line);background:var(--card);border-radius:18px;padding:10px 12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:118px;position:relative}
+.bk .em{font-size:1.8rem;line-height:1.1}
+.bk b{font-family:var(--en);font-size:.95rem;line-height:1.25}
+.bk .note{line-height:1.35}
+.bk.done{border-color:var(--mint);background:var(--mint2)}
+.bk .ok{position:absolute;top:8px;right:10px;font-size:.75rem;font-weight:700;color:var(--mint)}
+.bk.done .ok{color:#1f7a5c}
+.bk .pb{height:5px;margin-top:4px}
+.rec{background:linear-gradient(120deg,var(--pink2),var(--lav2));border:0}
+.rdq{display:flex;flex-direction:column;gap:10px}
+.rdq .choices button{padding-left:46px}
+.rdstat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.rdstat div{background:var(--bg);border-radius:14px;padding:8px 4px}
+.rdstat b{display:block;font-family:var(--en);font-size:1.35rem}
+.rdstat span{font-size:.72rem;color:var(--mute)}
+.shadow{font-weight:700;color:var(--mint);text-align:center;min-height:22px;font-size:.9rem}
+.genbox textarea,.genbox input{width:100%;font:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:transparent;color:inherit}
 </style>
 
 <div class="wrap">
@@ -268,6 +326,7 @@ td.st{width:20px;text-align:center}
     <button class="q3" id="qLast">さっきまちがえた語<small id="qLastS"></small></button>
     <button class="q6" id="qWeak">今までまちがえた語<small id="qWeakS"></small></button>
     <button class="q7" id="qSlow">ゆっくりだった語（正解でも△）<small id="qSlowS"></small></button>
+    <button class="q8" id="qRead">📖 対訳リーディング<small id="qReadS">英語と日本語を1文ずつ。タップで意味、読み上げも</small></button>
   </div>
 
   <div class="box">
@@ -356,6 +415,9 @@ td.st{width:20px;text-align:center}
   <div class="row"><button class="btn" id="rs" aria-pressed="false">赤シート</button><button class="btn pri" id="lplay">この範囲を練習</button></div>
   <div class="box tablewrap" id="ltable"></div>
 </section>
+
+<section id="readv" class="hidden" style="display:flex;flex-direction:column;gap:12px"><div id="rdBox" style="display:flex;flex-direction:column;gap:12px"></div></section>
+<div class="rdpop" id="rdPop" role="dialog" aria-label="単語の意味"></div>
 </div>
 
 <div class="sheet" id="sheet"><div>
@@ -569,7 +631,7 @@ function home(){
   const nx=nextChunk();$('qGoS').textContent=nx?`${nx.g.name} ${nx.from+1}〜`:'ぜんぶ習得！';$('qGo').disabled=!nx;
   const du=due().length,wk=weak().length;$('qDueS').textContent=du?`${du}語が待ってるよ`:'いまはなし';$('qDue').disabled=!du;const ev=everMissed().length,ls=lastMiss().length;$('qWeakS').textContent=ev?`${ev}語（にがて ${wk}）`:'いまはなし';$('qWeak').disabled=!ev;$('qLastS').textContent=ls?`${ls}語をくり返す`:'いまはなし';$('qLast').disabled=!ls;const sl=slowList().length;$('qSlowS').textContent=sl?`${sl}語をすばやく答える練習`:'いまはなし（答えに5秒以上かかった語が入ります）';$('qSlow').disabled=!sl;
   const fx=nextChunk();$('qFlashS').textContent=fx?`${fx.g.name} ${fx.from+1}–${fx.from+fx.items.length}`:'どんどん次の語へ';
-  readMeter();myDraw();drawLists();drawCal();drawStk();
+  readMeter();rdHome();myDraw();drawLists();drawCal();drawStk();
   $('planA').value=HB.plan[0]||'';$('planB').value=HB.plan[1]||'';$('who').value=HB.plan[2]||'';$('goalSel').value=String(HB.goal);
   $('showWt').checked=WTON();document.body.classList.toggle('nowt',!WTON());$('auto').checked=!!HB.set.auto;$('sfx').checked=!!HB.set.sfx;$('rate').value=HB.set.rate;$('slowx').value=String(HB.set.slowx||4);$('thinkS').value=String(HB.set.thinkS||5);
 }
@@ -735,7 +797,7 @@ function setPause(v){if(!S)return;S.paused=v;$('pause').setAttribute('aria-press
   if(v){clearTimeout(advT);clearTimeout(S.ft1);document.querySelectorAll('#stage .auto i').forEach(i=>{i.style.transition='none';i.style.width='0'})}
   else{if(S.m==='flash'&&!S.fdone)flashTimers();else if(S.answered&&S.go)advT=setTimeout(S.go,600)}}
 $('pause').onclick=()=>setPause(!(S&&S.paused));
-function show(id){['home','study','listv'].forEach(s=>$(s).classList.toggle('hidden',s!==id));window.scrollTo(0,0)}
+function show(id){['home','study','listv','readv'].forEach(s=>$(s).classList.toggle('hidden',s!==id));window.scrollTo(0,0)}
 function start(items,m,title,src){if(!items.length){toast('出せる単語がないよ');return}S={q:items.map(x=>({x,first:true})),i:0,ok:0,tot:0,combo:0,best:0,miss:[],rk:[0,0,0,0],m,ev:null,paused:false,src:src||null};$('title').textContent=title;$('pause').onclick=()=>setPause(!(S&&S.paused));$('pause').setAttribute('aria-pressed','false');$('pause').textContent='⏸';drawSpd();show('study');ask()}
 $('quit').onclick=()=>{clearTimeout(advT);if(S){clearTimeout(S.ft1);clearTimeout(S.contT);S.fdone=true;if(S.miss.length){HB.last=[...new Set(S.miss.map(keyOf))].slice(0,60);save()}}try{speechSynthesis.cancel()}catch(e){}flush();show('home');home()};
 const prHTML=en=>{const p=(D.pron||{})[en];if(!p)return '';const i=p.indexOf('|');return `<span class="ipa">/${esc(p.slice(0,i))}/</span><span class="kn">${esc(p.slice(i+1)).replace(/«(.+?)»/g,'<b>$1</b>')}</span>`};
@@ -964,6 +1026,189 @@ $('ltable').onclick=e=>{const s=e.target.closest('td.ja span');if(s)s.classList.
 $('rs').onclick=()=>{const on=$('ltable').classList.toggle('redsheet');$('rs').setAttribute('aria-pressed',on)};
 $('lplay').onclick=()=>{const c=listCh;start(c.items.filter(x=>!isM(x)).slice(0,20).length?c.items.filter(x=>!isM(x)).slice(0,20):c.items.slice(0,20),'mc',c.g.name)};
 $('lquit').onclick=()=>{show('home');home()};
+
+/* ================= 対訳リーディング ================= */
+let RD=null,RDL=null,RDG=null,R=null;
+const RDS=()=>{const r=HB.rd=HB.rd||{};r.done=r.done||{};r.gen=r.gen||[];r.set=r.set||{};r.days=r.days||{};r.words=r.words||0;return r};
+const RLV={'1':'① 中学の基本語','j':'② 中学重要語','2':'③ 高校 最重要','3':'④ 高校 重要（共通テスト）','4':'⑤ 難関大','c':'聖書の話（JW）','g':'✨ Claudeが書いた話'};
+const RLVK=['1','j','2','3','4','c','g'];
+const GLV={w1:'1',wj:'j',w2:'2',w3:'3',w4:'4',w6:'4',w7:'4'};
+const RSUF=[['ies','y'],['ied','y'],['ier','y'],['iest','y'],['ily','y'],['es',''],['s',''],['ed',''],['ed','e'],['d',''],['ing',''],['ing','e'],['er',''],['er','e'],['est',''],['est','e'],['ly',''],['ly','le'],["'s",''],["s'",'s']];
+const RTOK=/([A-Za-zāūéÉ]+(?:[-'’][A-Za-zé]+)*)/;
+function rdLoad(){if(RD)return Promise.resolve(RD);return fetch('reading.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{RD=d;return d})}
+const rdStories=()=>[...(RD?RD.stories:[]).filter(s=>!s.jw||WTON()),...RDS().gen];
+function rdLex(){if(RDL&&RDG===G)return RDL;RDG=G;RDL=new Map();const put=(f,v)=>{f=String(f).toLowerCase();if(f&&!RDL.has(f))RDL.set(f,v)};
+  for(const g of G){if(g.id==='my')continue;for(const x of g.items){put(x.en,{en:x.en,ja:meanOf(x),x,g});
+    for(const f of String(x.fam||'').split(',').map(s=>s.trim()).filter(Boolean))put(f,{en:f,ja:(D.relja||{})[f]||meanOf(x),x,g,base:x.en})}}
+  const TN={'1':'①','j':'②','2':'③','3':'④','4':'⑤','6':'⑥','7':'⑦'};
+  for(const t in D.words)D.words[t].forEach((a,i)=>{const v={en:a[0],ja:a[3],lab:`${TN[t]||''} No.${i+1}`};put(a[0],v);for(const f of String(a[1]||'').split(',').map(s=>s.trim()).filter(Boolean))put(f,{en:f,ja:(D.relja||{})[f]||a[3],lab:v.lab,base:a[0]})});
+  for(const a of (HB.my||[]))put(a[0],{en:a[0],ja:a[1],my:1});
+  return RDL}
+function rdFind(w,st){const L=rdLex(),lw=String(w).toLowerCase().replace(/’/g,"'");const c=[lw],irr=(RD&&RD.irr)||{};if(irr[lw])c.push(irr[lw].toLowerCase());
+  if(lw.endsWith("n't"))c.push(lw.slice(0,-3));if(lw.includes("'"))c.push(lw.split("'")[0]);
+  for(const [s,r] of RSUF)if(lw.endsWith(s)&&lw.length-s.length>=2){const b=lw.slice(0,-s.length)+r;c.push(b);if(b.length>2&&b[b.length-1]===b[b.length-2]&&/^(ed|ing|er|est)$/.test(s))c.push(b.slice(0,-1))}
+  for(const k of c){const v=L.get(k);if(v)return v}
+  const gl=(st&&st.gl)||{};if(gl[w]||gl[lw])return {en:w,ja:gl[w]||gl[lw],gl:1};
+  if(/^[A-Z]/.test(w)&&lw!=='i')return {en:w,ja:'（人名・地名などの名前）',nm:1};return null}
+const rdClean=t=>String(t).replace(/\s*\/\s*/g,' ').replace(/\s+/g,' ').trim();
+const rdMin=st=>Math.max(1,Math.round(st.n/(st.lv==='1'||st.lv==='j'?70:st.lv==='4'?110:90)));
+function rdKnown(st){let t=0,m=0;const seen=new Set();for(const [en] of st.s)for(const w of rdClean(en).split(RTOK).filter((_,i)=>i%2)){const v=rdFind(w,st);if(!v||!v.x)continue;t++;if(isM(v.x))m++;seen.add(v.x)}
+  const kw=(st.key||[]).map(k=>rdFind(k,st)).filter(v=>v&&v.x);return {pct:t?Math.round(m/t*100):0,kw:kw.length,km:kw.filter(v=>isM(v.x)).length,items:[...seen]}}
+function rdCurLv(){const c=nextChunk();return c?(GLV[c.g.id]||'1'):'4'}
+function rdRec(){const all=rdStories().filter(s=>!s.gen),d=RDS().done,cur=rdCurLv(),ord=RLVK.indexOf(cur);
+  const un=all.filter(s=>!d[s.id]);if(!un.length)return null;
+  return un.find(s=>s.lv===cur)||[...un].filter(s=>RLVK.indexOf(s.lv)<ord).pop()||un[0]}
+function rdHome(){const b=$('qRead');if(!b)return;const r=RDS();$('qReadS').textContent=r.words?`読んだ語数 ${r.words.toLocaleString()}語`+(r.days[dk()]?` ・ きょう ${r.days[dk()]}語`:''):'英語と日本語を1文ずつ。タップで意味、読み上げも';
+  if(r.words){const c=$('chips');if(c&&!c.querySelector('.rdchip')){const s=el('span','chip s rdchip',`📖 ${r.words.toLocaleString()}語`);c.append(s)}}}
+/* ---------- 本だな ---------- */
+function rdShelf(){show('readv');const box=$('rdBox');box.replaceChildren(el('p','note','読みこみ中…'));
+  rdLoad().then(()=>rdShelfDraw()).catch(()=>{box.replaceChildren(el('p','note','読み物のデータを読みこめませんでした。ページを開き直してね'))})}
+function rdShelfDraw(){const box=$('rdBox');box.replaceChildren();const r=RDS(),all=rdStories();
+  const top=el('div','top');const q=el('button','btn','← もどる');q.onclick=()=>{rdStop();show('home');home()};top.append(q,el('span','note','📖 対訳リーディング'));box.append(top);
+  const hd=el('div','box');hd.append(el('h3',null,'📖 対訳リーディング'),el('div','note','英語と日本語が1文ずつ並んだ短いお話です。わからない語はタップすると意味が出ます。読み終わったら内容クイズと、出てきた単語の練習ができます。お話はすべてこのアプリのために書き下ろしたものです。'));
+  const nd=all.filter(s=>r.done[s.id]).length;const sg=el('div','rdstat');sg.style.marginTop='10px';
+  [[`${nd}/${all.length}`,'読んだ話'],[r.words.toLocaleString(),'読んだ語数（累計）'],[String(r.days[dk()]||0),'きょう読んだ語']].forEach(([a,b])=>{const d=el('div');d.append(el('b','num',a),el('span',null,b));sg.append(d)});hd.append(sg);
+  if(r.words){const goal=r.words<10000?10000:r.words<50000?50000:100000;const lb=el('div','note',`次の目標 ${goal.toLocaleString()}語まで あと ${(goal-r.words).toLocaleString()}語`);lb.style.marginTop='6px';const bar=el('div','lvbar');const i=el('i');i.style.width=Math.min(100,r.words/goal*100)+'%';bar.append(i);hd.append(lb,bar)}
+  box.append(hd);
+  const rec=rdRec();if(rec){box.append(el('h2',null,'きょうのおすすめ'));const cd=rdCard(rec,true);box.append(cd)}
+  for(const lv of RLVK){const ss=all.filter(s=>s.lv===lv);if(!ss.length&&lv!=='g')continue;if(lv==='g'&&!ss.length&&!RDAI)continue;
+    box.append(el('h2',null,RLV[lv]+(lv!=='g'&&lv!=='c'?' レベル':'')));
+    if(lv==='g')box.append(rdGenBox());
+    const sh=el('div','shelf');for(const s of ss)sh.append(rdCard(s));if(ss.length)box.append(sh)}
+  box.append(el('p','note','「覚えた語」は、この話に出てくる単語帳の語のうち、あなたがもう覚えた割合です。読む時間の目安は1分あたり70〜110語で出しています。'))}
+function rdCard(s,big){const r=RDS(),d=r.done[s.id],k=rdKnown(s);const b=el('button','bk'+(d?' done':'')+(big?' rec':''));
+  b.append(el('span','em',s.emoji||'📘'),el('b',null,s.title),el('span','note',`${s.ja}　${s.kind||''}`),el('span','note',`${s.n}語・約${rdMin(s)}分`+(k.kw?` ・ キーワード ${k.km}/${k.kw}覚えた`:'')));
+  if(d)b.append(el('span','ok',`✔ ${d.c>1?d.c+'回':'読んだ'}`));
+  if(big)b.append(el('span','note',`${RLV[s.lv]}の単語で書いた話`+(s.lv===rdCurLv()?'。いま学習中の段の語が出てきます':'')));
+  const p=el('div','pb');const i=el('i','m');i.style.width=k.pct+'%';p.append(i);b.append(p,el('span','note',`覚えた語 ${k.pct}%`));
+  b.onclick=()=>rdOpen(s);return b}
+/* ---------- Claude に書いてもらう ---------- */
+let RDAI=null;
+function rdGenBox(){const bx=el('div','box genbox');bx.append(el('div','note','いま学習中の単語を使って、Claudeがあなた用の新しいお話を書きます（数十秒かかります）。'));
+  const th=el('input');th.placeholder='テーマ（なくてもOK）例：部活、宇宙、料理、友だち';th.setAttribute('aria-label','テーマ');th.maxLength=40;
+  const lvs=el('div','seg');let lv=rdCurLv();const opts=[['1','①'],['j','②'],['2','③'],['3','④'],['4','⑤']];
+  const dr=()=>{lvs.replaceChildren();for(const [k,n] of opts){const b=el('button',null,n);b.setAttribute('aria-pressed',k===lv);b.onclick=()=>{lv=k;dr()};lvs.append(b)}};dr();
+  const go=el('button','btn pri','✨ 新しい話を書いてもらう');const msg=el('div','note');msg.setAttribute('role','status');
+  const row=el('div','row');row.style.marginTop='8px';row.append(go);
+  bx.append(el('div','note','レベル'),lvs,th,row,msg);th.style.marginTop='8px';
+  go.onclick=async()=>{const words=rdGenWords(lv);go.disabled=true;go.textContent='書いています…';msg.textContent='使う単語：'+words.join(', ');
+    try{const st=await rdGenerate(lv,words,th.value.trim());RDS().gen.unshift(st);RDS().gen=RDS().gen.slice(0,8);save();toast('新しいお話ができました！');rdOpen(st)}
+    catch(e){if(e&&e.code==='not_granted'){RDAI=null;msg.textContent='この画面ではClaudeに書いてもらう機能が使えません'}else msg.textContent='うまく書けませんでした。もう一度ためしてね'}
+    go.disabled=false;go.textContent='✨ 新しい話を書いてもらう'};
+  return bx}
+function rdGenWords(lv){const gid={'1':'w1','j':'wj','2':'w2','3':'w3','4':'w4'}[lv];const g=G.find(g=>g.id===gid)||G[0];
+  const learning=g.items.filter(isL),fresh=g.items.filter((x,i)=>isNew(x)&&(gid!=='w1'||i>=300));const pick8=[...shuffle(learning.slice(0,40)).slice(0,4),...shuffle(fresh.slice(0,40))].slice(0,8);
+  return (pick8.length?pick8:g.items.slice(0,8)).map(x=>x.en)}
+async function rdGenerate(lv,words,theme){if(!RDAI)throw {code:'not_granted'};
+  const LVN={'1':'中学1〜2年生（とてもやさしい英語、1文10語以内）','j':'中学3年生（やさしい英語）','2':'高校1年生','3':'高校2〜3年生（共通テスト程度）','4':'難関大学の入試程度'}[lv];
+  const pr=`英語学習者のための短い読み物を書いてください。レベル: ${LVN}。長さ: 英語で8〜12文、合計90〜170語。次の単語をできるだけ自然に使う: ${words.join(', ')}。`+(theme?`テーマ: ${theme.replace(/["\\]/g,'')}。`:'')+
+   `実在の人物や作品は使わず、オリジナルのお話か説明文にする。各英文には、意味のまとまりごとに " / " を入れる（スラッシュ読み用）。日本語訳は自然な日本語で。内容についての日本語の3択クイズを2問つける。JSONだけを返す: {"title":"英語のタイトル","ja":"日本語のタイトル","emoji":"絵文字1つ","kind":"物語 または 説明文","s":[["英文（/ 入り）","日本語訳"]],"q":[["質問",["選択肢1","選択肢2","選択肢3"],正解の番号(0〜2)]]}`;
+  const o=await RDAI.json(pr);
+  if(!o||!Array.isArray(o.s)||o.s.length<3)throw 0;
+  const s=o.s.filter(a=>Array.isArray(a)&&typeof a[0]==='string'&&typeof a[1]==='string').slice(0,20).map(a=>[a[0].slice(0,400),a[1].slice(0,300)]);
+  const q=(Array.isArray(o.q)?o.q:[]).filter(a=>Array.isArray(a)&&typeof a[0]==='string'&&Array.isArray(a[1])&&a[1].length>=2&&Number.isInteger(a[2])&&a[2]>=0&&a[2]<a[1].length).slice(0,3).map(a=>[a[0].slice(0,120),a[1].slice(0,4).map(c=>String(c).slice(0,80)),a[2]]);
+  let n=0;for(const [en] of s)n+=rdClean(en).split(RTOK).filter((_,i)=>i%2).length;
+  const txt=' '+s.map(a=>rdClean(a[0]).toLowerCase()).join(' ')+' ';const used=words.filter(w=>txt.includes(' '+w.toLowerCase().slice(0,Math.max(3,w.length-2))));
+  return {id:'g-'+Date.now().toString(36),lv:'g',glv:lv,gen:1,emoji:String(o.emoji||'✨').slice(0,4),kind:String(o.kind||'お話').slice(0,10),title:String(o.title||'A New Story').slice(0,80),ja:String(o.ja||'').slice(0,60),s,q,key:used.length?used:words,n,gl:{}}}
+/* ---------- 読む ---------- */
+const RMODE=[['bi','対訳'],['en','英語だけ'],['je','日本語→英語']];
+function rdOpen(st){rdStop();const r=RDS();R={st,t0:Date.now(),tap:new Set(),mode:r.set.mode||'bi',sl:!!r.set.sl,ul:r.set.ul?1:0,kw:r.set.kw===0?0:1};show('readv');rdDraw()}
+function rdDraw(){const st=R.st,box=$('rdBox');box.replaceChildren();
+  const tb=el('div','rdtop');const top=el('div','top');const q=el('button','btn','← 本だな');q.onclick=()=>{rdStop();rdPopClose();rdShelfDraw();window.scrollTo(0,0)};
+  const sp=el('span','note',`${st.n}語・約${rdMin(st)}分`);top.append(q,sp);
+  const line=el('div','rdline');line.append(el('i'),el('b'));tb.append(top,line);
+  const md=el('div','seg');md.setAttribute('role','group');md.setAttribute('aria-label','表示');for(const [k,n] of RMODE){const b=el('button',null,n);b.setAttribute('aria-pressed',R.mode===k);b.onclick=()=>{R.mode=RDS().set.mode=k;save();rdDraw()};md.append(b)}
+  const tg=el('div','seg t');[['sl','／区切り'],['kw','キーワード'],['ul','まだ覚えていない語']].forEach(([k,n])=>{const b=el('button',null,n);b.setAttribute('aria-pressed',!!R[k]);b.onclick=()=>{R[k]=R[k]?0:1;RDS().set[k]=R[k];save();rdDraw()};tg.append(b)});
+  const au=el('div','seg a');const pl=el('button',null,R.play==='all'?'⏹ 止める':'▶ 全部読む');pl.setAttribute('aria-pressed',R.play==='all');pl.onclick=()=>R.play?rdStop(true):rdPlay(0,'all');
+  const sh=el('button',null,R.play==='sh'?'⏹ 止める':'🗣 シャドーイング');sh.setAttribute('aria-pressed',R.play==='sh');sh.onclick=()=>R.play?rdStop(true):rdPlay(0,'sh');au.append(pl,sh);
+  box.append(tb);const tools=el('div');tools.style.cssText='display:flex;flex-direction:column;gap:6px';tools.append(md,tg,au);box.append(tools);
+  const hd=el('div','rdhead');hd.append(el('span','em',st.emoji||'📘'));const h=el('div');h.append(el('h3',null,st.title),el('div','note',`${st.ja}　${st.kind||''}　${RLV[st.glv||st.lv]||''}`));hd.append(h);box.append(hd);
+  if(st.key&&st.key.length&&R.kw){const k=el('div','note','キーワード：'+st.key.join(', '));box.append(k)}
+  const sh2=el('div','shadow');sh2.id='rdSh';sh2.setAttribute('aria-live','polite');box.append(sh2);
+  const list=el('div','box rds');const keys=new Set((st.key||[]).map(k=>k.toLowerCase()));
+  st.s.forEach(([en,ja],i)=>{const row=el('div','rs'+(R.mode==='je'?' jafirst':''));row.dataset.i=i;
+    const b=el('button','sp');b.innerHTML=SPK;b.setAttribute('aria-label',`${i+1}文目を読む`);b.onclick=()=>{rdStop();rdSay(rdClean(en),null,row)};
+    const tx=el('div','txt');const e=el('div','en'),j=el('div','ja',ja);
+    const parts=(R.sl?en:rdClean(en)).split(/(\s\/\s|\/)/);
+    for(const p of parts){if(/^\s?\/\s?$/.test(p)){if(R.sl)e.append(el('i','sl','/'));else e.append(' ');continue}
+      p.split(RTOK).forEach((t,ti)=>{if(!(ti%2)){if(t)e.append(t);return}const v=rdFind(t,st);const w=el('span','w',t);
+        const base=v?String(v.base||v.en).toLowerCase():t.toLowerCase();
+        if(R.kw&&(keys.has(base)||keys.has(t.toLowerCase())))w.classList.add('kw');
+        if(R.ul&&v&&v.x&&!isM(v.x))w.classList.add('nk');
+        w.onclick=ev=>{ev.stopPropagation();rdPop(t,v,w)};e.append(w)})}
+    if(R.mode==='en'){j.classList.add('cover');j.onclick=()=>j.classList.toggle('peek');j.title='タップで訳を見る'}
+    if(R.mode==='je'){e.classList.add('cover');e.addEventListener('click',ev=>{if(!e.classList.contains('peek')){ev.stopPropagation();e.classList.add('peek');rdSay(rdClean(en),null,row)}},true)}
+    tx.append(e,j);row.append(b,tx);list.append(row)});
+  box.append(list);
+  if(R.mode!=='bi')box.append(el('div','note',R.mode==='en'?'日本語はかくしてあります。ぼかしをタップすると見られます。':'訳を見て、英文を頭の中で言ってみよう。ぼかしをタップすると英文が出て、読み上げます。'));
+  const fin=el('button','btn pri nextbtn','🎉 読み終わった！');fin.onclick=()=>rdFinish();box.append(fin);
+  rdScroll()}
+function rdScroll(){const i=document.querySelector('#rdBox .rdline i'),b=document.querySelector('#rdBox .rdline b');if(!i)return;const h=document.documentElement,max=h.scrollHeight-h.clientHeight;const v=max>0?Math.min(1,h.scrollTop/max):0;i.style.width=v*100+'%';b.style.left=v*100+'%'}
+addEventListener('scroll',()=>{if(!$('readv').classList.contains('hidden'))rdScroll()},{passive:true});
+/* ---------- 単語ポップアップ ---------- */
+function rdPop(t,v,w){const pp=$('rdPop');pp.replaceChildren();document.querySelectorAll('#rdBox .w.tap').forEach(x=>x.classList.remove('tap'));w.classList.add('tap');
+  const x=el('button','x','×');x.setAttribute('aria-label','閉じる');x.onclick=rdPopClose;pp.append(x);
+  const hw=v?(v.base&&v.base.toLowerCase()!==t.toLowerCase()?v.base:v.en):t;
+  pp.append(el('div','wd',t));if(v&&String(hw).toLowerCase()!==t.toLowerCase())pp.append(el('div','note',`もとの形：${hw}`));
+  const pe=prEl(hw);if(pe)pp.append(pe);
+  pp.append(el('div','mn',v?v.ja:'（この語の意味はまだ入っていません）'));
+  const info=v?(v.x?`${v.g.lv} ${v.g.name} No.${v.x.no}　`+(isM(v.x)?'✔ 覚えた':isL(v.x)?'学習中':'まだ'):v.my?'★ じぶんの単語帳':v.gl?'単語帳にない語（この話のための注）':v.nm?'':v.lab?`${v.lab}（いまの目的では表示していない段）`:''):'';
+  if(info)pp.append(el('div','note',info));
+  const row=el('div','row');const s=el('button','btn','🔊 読む');s.onclick=()=>speak(hw);row.append(s);
+  const inMy=(HB.my||[]).some(a=>a[0].toLowerCase()===String(hw).toLowerCase());
+  if(v&&v.ja&&!v.x&&!inMy){const a=el('button','btn pri','★ 単語帳に入れる');a.onclick=()=>{HB.my=HB.my||[];HB.my.push([String(hw),String(v.ja).slice(0,60)]);save();build();toast(`「${hw}」を単語帳に入れました`);rdPopClose()};row.append(a)}
+  if(v&&v.x){R.tap.add(v.x);row.append(el('span','note','読み終わったあと、タップした語をまとめて練習できます'))}
+  pp.append(row);pp.classList.add('open');if(HB.set.auto)speak(hw)}
+function rdPopClose(){$('rdPop').classList.remove('open');document.querySelectorAll('#rdBox .w.tap').forEach(x=>x.classList.remove('tap'))}
+document.addEventListener('click',e=>{if(!$('rdPop').classList.contains('open'))return;if(e.target.closest('#rdPop')||e.target.closest('#rdBox .w'))return;rdPopClose()});
+/* ---------- 読み上げ ---------- */
+let RDU=null,RDT=0;
+function rdSay(t,onend,row){try{speechSynthesis.cancel();clearTimeout(RDT);document.querySelectorAll('#rdBox .rs.cur').forEach(x=>x.classList.remove('cur'));if(row){row.classList.add('cur');const r=row.getBoundingClientRect();if(r.top<140||r.bottom>innerHeight-20)row.scrollIntoView({block:'center',behavior:'smooth'})}
+  const u=new SpeechSynthesisUtterance(t);u.lang=VOICE&&VOICE.lang?VOICE.lang.replace('_','-'):'en-US';if(VOICE)u.voice=VOICE;u.rate=+HB.set.rate||.9;const t0=Date.now();RDU=u;
+  u.onend=()=>{if(RDU!==u)return;if(onend)onend(Date.now()-t0);else if(row)row.classList.remove('cur')};speechSynthesis.speak(u)}catch(e){}}
+function rdPlay(i,kind){if(!R)return;const rows=[...document.querySelectorAll('#rdBox .rs')];if(i===0){R.play=kind;rdBtns()}
+  if(R.play!==kind)return;if(i>=rows.length){rdStop(true);return}
+  const [en]=R.st.s[i];const sh=$('rdSh');if(sh)sh.textContent='';
+  rdSay(rdClean(en),ms=>{if(!R||R.play!==kind)return;if(kind==='sh'){if(sh)sh.textContent='🗣 まねして言ってみよう…';RDT=setTimeout(()=>rdPlay(i+1,kind),Math.max(1500,ms*1.15+600))}else RDT=setTimeout(()=>rdPlay(i+1,kind),350)},rows[i])}
+function rdBtns(){const a=document.querySelectorAll('#rdBox .seg.a button');if(a.length<2||!R)return;a[0].textContent=R.play==='all'?'⏹ 止める':'▶ 全部読む';a[0].setAttribute('aria-pressed',R.play==='all');a[1].textContent=R.play==='sh'?'⏹ 止める':'🗣 シャドーイング';a[1].setAttribute('aria-pressed',R.play==='sh')}
+function rdStop(ui){clearTimeout(RDT);RDU=null;try{speechSynthesis.cancel()}catch(e){}if(R){R.play=null;if(ui)rdBtns()}document.querySelectorAll('#rdBox .rs.cur').forEach(x=>x.classList.remove('cur'));const sh=$('rdSh');if(sh)sh.textContent=''}
+/* ---------- 読み終わり ---------- */
+function rdCredit(n){const d=dk(),lv0=lvOf(HB.xp);HB.days[d]=(HB.days[d]||0)+n;let ev=null;
+  if(!HB.done[d]&&HB.days[d]>=HB.goal){HB.done[d]=1;const s=streak();ev={goal:1,s};if(s>0&&s%7===0&&HB.fzAt!==d){HB.fzAt=d;if(HB.fz<2){HB.fz++;ev.fz=1}}}
+  if(lvOf(HB.xp)>lv0)ev=Object.assign(ev||{},{lv:lvOf(HB.xp)});return ev}
+function rdFinish(){rdStop();rdPopClose();const st=R.st,r=RDS(),first=!r.done[st.id];const min=(Date.now()-R.t0)/60000;const wpm=min>0.3?Math.round(st.n/min):0;
+  const d=r.done[st.id]=Object.assign(r.done[st.id]||{c:0},{c:(r.done[st.id]||{c:0}).c+1,t:Date.now()});if(wpm&&wpm<400)d.wpm=wpm;
+  r.words+=st.n;r.days[dk()]=(r.days[dk()]||0)+st.n;HB.xp+=first?20:8;R.ev=rdCredit(5);save();
+  R.qi=0;R.qok=0;R.wpm=wpm;R.first=first;if(st.q&&st.q.length)rdQuiz();else rdResult()}
+function rdQuiz(){const st=R.st,box=$('rdBox');box.replaceChildren();window.scrollTo(0,0);const [qq,cs,a]=st.q[R.qi];
+  const top=el('div','top');top.append(el('span','note',`内容クイズ ${R.qi+1}/${st.q.length}`),el('span','note',st.title));box.append(top);
+  const cd=el('div','box rdq');cd.append(el('h3',null,qq));const ch=el('div','choices');
+  cs.forEach((c,i)=>{const b=el('button',null,c);b.dataset.n=i+1;b.onclick=()=>{[...ch.children].forEach(x=>x.disabled=true);
+    if(i===a){b.classList.add('ok');R.qok++;sGood()}else{b.classList.add('ngc');ch.children[a].classList.add('ok');sBad()}
+    const nx=el('button','btn pri nextbtn',R.qi+1<st.q.length?'次の問題 →':'結果を見る');nx.onclick=()=>{R.qi++;R.qi<st.q.length?rdQuiz():rdResult()};cd.append(nx);nx.focus()};ch.append(b)});
+  cd.append(ch);box.append(cd);
+  const back=el('details','box');back.append(el('summary',null,'本文をもう一度見る'));const t=el('div','note');t.style.fontFamily='var(--en)';t.textContent=st.s.map(([e])=>rdClean(e)).join(' ');back.append(t);box.append(back)}
+function rdResult(){const st=R.st,box=$('rdBox'),r=RDS();box.replaceChildren();window.scrollTo(0,0);
+  if(st.q&&st.q.length)r.done[st.id].q=Math.max(r.done[st.id].q||0,Math.round(R.qok/st.q.length*100));save();
+  const res=el('div','box res');const b=document.createElementNS('http://www.w3.org/2000/svg','svg');b.setAttribute('class','bun');b.setAttribute('viewBox','0 0 120 120');b.innerHTML=bunnySVG('yay');
+  res.append(b,el('div','note','読み終わりました！'),el('h3',null,st.title));
+  const sg=el('div','rdstat');sg.style.width='100%';[[st.q&&st.q.length?`${R.qok}/${st.q.length}`:'–','内容クイズ'],[R.wpm&&R.wpm<400?String(R.wpm):'–','1分あたりの語数'],[r.words.toLocaleString(),'読んだ語数（累計）']].forEach(([a,c])=>{const d=el('div');d.append(el('b','num',a),el('span',null,c));sg.append(d)});res.append(sg);
+  res.append(el('div','note',(R.first?'+20 XP':'+8 XP')+' ・ きょうの目標に +5問ぶん'+(R.ev&&R.ev.goal?' ・ 🎯 きょうの目標たっせい！':'')));
+  if(R.first){const [sk,t]=gacha();res.append(el('div','note',`ごほうび ${sk} `+(t===3?'レアシール！':t===2?'めずらしいシール！':'シールをゲット！')));if(t>1)confetti(t===3?70:30)}
+  if(R.ev&&R.ev.goal)confetti(40);sYay();
+  if(R.wpm&&R.wpm<400)res.append(el('div','note','1分あたり150語ぐらいで読めると、共通テストも時間内に読み切りやすくなります。同じ話を何回か読むと、速さがのびていくのがわかります。'));
+  const k=rdKnown(st);const keyIt=(st.key||[]).map(w=>rdFind(w,st)).filter(v=>v&&v.x).map(v=>v.x);
+  const col=el('div');col.style.cssText='display:flex;flex-direction:column;gap:8px;width:100%';
+  const uniq=a=>[...new Set(a)];
+  if(R.tap.size){const a=el('button','btn pri',`👆 タップした語を練習（${R.tap.size}語）`);const it=uniq([...R.tap]);a.onclick=()=>start(it,'mix','📖 タップした語');col.append(a)}
+  if(keyIt.length){const a=el('button','btn sub',`🔑 キーワードを練習（${uniq(keyIt).length}語）`);const it=uniq(keyIt);a.onclick=()=>start(it,'mix','📖 '+st.title);col.append(a)}
+  const unk=k.items.filter(x=>!isM(x));if(unk.length){const a=el('button','btn',`📚 この話に出た、まだ覚えていない語（${unk.length}語）`);a.onclick=()=>start(shuffle(unk.slice()).slice(0,30),'mc','📖 '+st.title);col.append(a)}
+  const row=el('div','row');row.style.justifyContent='center';const ag=el('button','btn','もう一度読む');ag.onclick=()=>rdOpen(st);const sh=el('button','btn','本だなへ');sh.onclick=()=>{rdShelfDraw();window.scrollTo(0,0)};const hm=el('button','btn','ホームへ');hm.onclick=()=>{show('home');home()};row.append(ag,sh,hm);
+  res.append(col,row);
+  if(st.gen){const del=el('button','btn','この話を消す');del.onclick=()=>{const g=RDS().gen;const i=g.indexOf(st);if(i>=0)g.splice(i,1);delete RDS().done[st.id];save();rdShelfDraw()};res.append(del)}
+  box.append(res)}
+$('qRead').onclick=()=>rdShelf();
+(()=>{const c=window.claude;if(!c||!c.use)return;c.use('sample').then(sm=>{if(sm)RDAI=sm}).catch(()=>{})})();
 
 /* ================= boot ================= */
 bunny('ok');
